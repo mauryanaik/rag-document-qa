@@ -1,0 +1,6 @@
+bert.pdf            https://arxiv.org/pdf/1810.04805
+rag.pdf             https://arxiv.org/pdf/2005.11401
+dpr.pdf             https://arxiv.org/pdf/2004.04906
+sentence_bert.pdf   https://arxiv.org/pdf/1908.10084
+electra.pdf         https://arxiv.org/pdf/2003.10555
+

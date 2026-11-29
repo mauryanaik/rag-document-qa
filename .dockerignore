@@ -1,0 +1,12 @@
+.venv
+.git
+.env
+storage/
+qdrant_storage/
+data/
+data_holdout/
+eval/
+eval_holdout/
+tests/
+__pycache__/
+.pytest_cache/

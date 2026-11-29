@@ -1,0 +1,13 @@
+LLM_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.7-flash"]
+LLM_MODEL = LLM_MODELS[0]
+GROQ_MODELS = ["qwen/qwen3.8-27b"]
+LLM_CHAIN = [("gemini", m) for m in LLM_MODELS] + [("groq", m) for m in GROQ_MODELS]
+TOP_K = 5
+CANDIDATES = 20
+USE_RERANK = True
+USE_HYBRID = True
+HYBRID_POOL = 50
+RRF_K = 60
+CHUNK_SIZE = 1000
+CHUNK_OVERLAP = 200
+QDRANT_COLLECTION = "chunks"

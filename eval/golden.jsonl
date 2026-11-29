@@ -1,0 +1,61 @@
+{"question": "In the knowledge-of-language levels for NLP, what does semantics study?", "doc_id": "Intro to NLP_2.pdf", "start": 2619, "end": 3319}
+{"question": "What are some of the different interpretations of the ambiguous sentence 'I made her duck'?", "doc_id": "Intro to NLP_2.pdf", "start": 3495, "end": 4195}
+{"question": "What categories do most algorithms used to manipulate models of linguistic knowledge fall into?", "doc_id": "Intro to NLP_2.pdf", "start": 6180, "end": 6880}
+{"question": "How can word-level ambiguity, such as the word 'bank', be handled during lexical analysis?", "doc_id": "Intro to NLP_2.pdf", "start": 12154, "end": 12854}
+{"question": "How can semantic analysis help in choosing among competing syntactic analyses of a sentence?", "doc_id": "Intro to NLP_2.pdf", "start": 13282, "end": 13982}
+{"question": "What is the simplest language model that assigns probabilities to sequences of words?", "doc_id": "Language Models-n-grams.pdf", "start": 2006, "end": 2706}
+{"question": "What is the trade-off between using a larger N and a smaller N in an n-gram language model?", "doc_id": "Language Models-n-grams.pdf", "start": 6586, "end": 7286}
+{"question": "Why are log probabilities used instead of raw probabilities when multiplying many n-gram probabilities?", "doc_id": "Language Models-n-grams.pdf", "start": 10659, "end": 11359}
+{"question": "How can unknown words in the test set be modeled when training a language model?", "doc_id": "Language Models-n-grams.pdf", "start": 15113, "end": 15813}
+{"question": "What count threshold did Google use when storing n-grams for web-scale language models?", "doc_id": "Language Models-n-grams.pdf", "start": 23499, "end": 24199}
+{"question": "What are the two motivations for developing computational models of language?", "doc_id": "PPT L1 (1).pdf", "start": 712, "end": 1412}
+{"question": "What is a morpheme, and how does the word 'friendly' illustrate it?", "doc_id": "PPT L1 (1).pdf", "start": 11229, "end": 11929}
+{"question": "What is the logical form of a sentence?", "doc_id": "PPT L1 (1).pdf", "start": 16240, "end": 16940}
+{"question": "How does the ELIZA program choose which keyword to respond to when an input sentence contains more than one keyword?", "doc_id": "PPT L1 (1).pdf", "start": 19436, "end": 20136}
+{"question": "What is the term for the way a sentence is used to assert, query or command?", "doc_id": "PPT L1 (1).pdf", "start": 25812, "end": 26512}
+{"question": "How do the empiricist and rationalist views differ in how knowledge and reasoning are acquired?", "doc_id": "Parsing.pdf", "start": 383, "end": 1083}
+{"question": "How do context-free grammar rules capture recursion with embedded prepositional phrases?", "doc_id": "Parsing.pdf", "start": 3173, "end": 3873}
+{"question": "What form must all rules take in Chomsky Normal Form?", "doc_id": "Parsing.pdf", "start": 5508, "end": 6208}
+{"question": "Why does a top-down parser do badly when there are many different rules for the same left-hand-side symbol?", "doc_id": "Parsing.pdf", "start": 8903, "end": 9603}
+{"question": "When is a bottom-up parser finished parsing?", "doc_id": "Parsing.pdf", "start": 9220, "end": 9920}
+{"question": "In the term vector example, what does a term weight of 1 or 0 indicate for a document?", "doc_id": "Vector Processing.pdf", "start": 4597, "end": 5297}
+{"question": "In the example with documents d1, d2 and d3 over terms like ant, bee and cat, what is the cosine similarity between d1 and d3?", "doc_id": "Vector Processing.pdf", "start": 6617, "end": 7317}
+{"question": "How is term frequency tfij computed in the tf-idf weighting scheme?", "doc_id": "Vector Processing.pdf", "start": 14442, "end": 15142}
+{"question": "What is the standard tf.idf weighting formula for free text documents?", "doc_id": "Vector Processing.pdf", "start": 18403, "end": 19103}
+{"question": "How is similarity between a document vector and a query vector computed with the inner product measure?", "doc_id": "Vector Processing.pdf", "start": 21761, "end": 22461}
+{"question": "What is the minimum edit distance between 'intention' and 'execution' when substitutions cost 2?", "doc_id": "lec02-MinimumEditDistance.pdf", "start": 459, "end": 1159}
+{"question": "Why is dynamic programming used to find the minimum edit distance between two strings?", "doc_id": "lec02-MinimumEditDistance.pdf", "start": 1465, "end": 2165}
+{"question": "How is D(i,j) defined in the minimum edit distance algorithm?", "doc_id": "lec02-MinimumEditDistance.pdf", "start": 2008, "end": 2708}
+{"question": "Why do we keep a backtrace when computing minimum edit distance?", "doc_id": "lec02-MinimumEditDistance.pdf", "start": 3454, "end": 4154}
+{"question": "What does the term 'tokens' refer to when counting the words in a text?", "doc_id": "type-token-ratio (1).pdf", "start": 326, "end": 1026}
+{"question": "What is the formula for the type-token ratio?", "doc_id": "type-token-ratio (1).pdf", "start": 1989, "end": 2689}
+{"question": "Why is the type-token ratio of speech typically lower than that of written language?", "doc_id": "type-token-ratio (1).pdf", "start": 4936, "end": 5636}
+{"question": "What does Zipf's law state about the relationship between a word's rank and its probability?", "doc_id": "zipfslaw (1).pdf", "start": 781, "end": 1481}
+{"question": "What is the simplest way to show that Zipf's law holds for a collection of text?", "doc_id": "zipfslaw (1).pdf", "start": 1324, "end": 2024}
+{"question": "What slope should the log-log plot of rank versus frequency show if Zipf's law holds?", "doc_id": "zipfslaw (1).pdf", "start": 2064, "end": 2764}
+{"question": "According to Zipf's law, how many words appear exactly n times in a collection?", "doc_id": "zipfslaw (1).pdf", "start": 3034, "end": 3734}
+{"question": "What does Heap's law say about the number of unique words in a collection of N words?", "doc_id": "zipfslaw (1).pdf", "start": 4309, "end": 5009}
+{"question": "During which time period were probabilistic methods for early speech recognition developed?", "doc_id": "Intro to NLP_2.pdf", "start": 8779, "end": 9479}
+{"question": "What is the simplest way to perform smoothing?", "doc_id": "Language Models-n-grams.pdf", "start": 16627, "end": 17327}
+{"question": "What is the formula for conditional probability P(A|B)?", "doc_id": "Language Models-n-grams.pdf", "start": 1228, "end": 1928}
+{"question": "Why is perplexity commonly used as a quick check on an algorithm?", "doc_id": "Language Models-n-grams.pdf", "start": 14209, "end": 14909}
+{"question": "What is the N-1 order Markov model equivalent to?", "doc_id": "Language Models-n-grams.pdf", "start": 7886, "end": 8586}
+{"question": "How is the relative discount dc defined?", "doc_id": "Language Models-n-grams.pdf", "start": 18056, "end": 18756}
+{"question": "What is the chain rule formula for the joint probability of a sequence of words?", "doc_id": "Language Models-n-grams.pdf", "start": 4056, "end": 4756}
+{"question": "In a top-down parser, what does a typical parse state like ((N VP)2) indicate?", "doc_id": "PPT L1 (1).pdf", "start": 31046, "end": 31746}
+{"question": "What role does the ELIZA program play?", "doc_id": "PPT L1 (1).pdf", "start": 7315, "end": 8015}
+{"question": "Why does ELIZA appear to function intelligently?", "doc_id": "PPT L1 (1).pdf", "start": 20664, "end": 21364}
+{"question": "Why is it problematic to use a sentence itself as a representation of its meaning?", "doc_id": "PPT L1 (1).pdf", "start": 12998, "end": 13698}
+{"question": "What are the two reasons why context-free grammars are considered an important class of grammars?", "doc_id": "PPT L1 (1).pdf", "start": 28130, "end": 28830}
+{"question": "What are the four components of a context-free grammar G?", "doc_id": "Parsing.pdf", "start": 2181, "end": 2881}
+{"question": "What is the time complexity required to parse a language generated by a finite-state automaton?", "doc_id": "Parsing.pdf", "start": 4744, "end": 5444}
+{"question": "What is the difference between a recognizer and a parser?", "doc_id": "Parsing.pdf", "start": 6867, "end": 7567}
+{"question": "What are two principles for success in parsing to avoid wasted effort?", "doc_id": "Parsing.pdf", "start": 11173, "end": 11873}
+{"question": "What is a problem associated with bottom-up parsing regarding empty categories?", "doc_id": "Parsing.pdf", "start": 10467, "end": 11167}
+{"question": "What are the rewrite rules for a regular grammar?", "doc_id": "Parsing.pdf", "start": 3999, "end": 4699}
+{"question": "In Boolean information retrieval, what is the weight of a term if it occurs in a document?", "doc_id": "Vector Processing.pdf", "start": 9838, "end": 10538}
+{"question": "What is a disadvantage of using matching instead of ranking for information retrieval?", "doc_id": "Vector Processing.pdf", "start": 11255, "end": 11955}
+{"question": "Does idf have an effect on ranking for one-term queries?", "doc_id": "Vector Processing.pdf", "start": 23902, "end": 24602}
+{"question": "What are two ways to define 'near' when matching a query to a document space?", "doc_id": "Vector Processing.pdf", "start": 19954, "end": 20654}
+{"question": "What are the base conditions for the minimum edit distance matrix D(i,j)?", "doc_id": "lec02-MinimumEditDistance.pdf", "start": 4193, "end": 4893}
+{"question": "How are words ranked according to Zipf's law?", "doc_id": "zipfslaw (1).pdf", "start": 14, "end": 714}

@@ -1,0 +1,51 @@
+=== a) Table: Hit@1 and MRR by Configuration and Relevance Threshold ===
+Threshold    Config             Hit@1      MRR       
+-----------------------------------------------------
+0.25         dense              0.689      0.805     
+0.25         hybrid             0.820      0.889     
+0.25         dense_rerank       0.820      0.884     
+0.25         hybrid_rerank      0.820      0.886     
+0.50         dense              0.590      0.740     
+0.50         hybrid             0.770      0.859     
+0.50         dense_rerank       0.672      0.790     
+0.50         hybrid_rerank      0.672      0.791     
+0.75         dense              0.508      0.643     
+0.75         hybrid             0.656      0.743     
+0.75         dense_rerank       0.525      0.656     
+0.75         hybrid_rerank      0.525      0.657     
+
+=== b) Paired Differences in Reciprocal Rank (5000 bootstrap resamples, seed 0) ===
+
+--- Threshold 0.25 ---
+hybrid - dense           : +0.083  [+0.025, +0.144]  REAL
+hybrid_rerank - hybrid   : -0.003  [-0.051, +0.041]  not significant
+dense_rerank - dense     : +0.079  [+0.014, +0.143]  REAL
+
+--- Threshold 0.50 ---
+hybrid - dense           : +0.119  [+0.057, +0.185]  REAL
+hybrid_rerank - hybrid   : -0.068  [-0.132, -0.008]  REAL
+dense_rerank - dense     : +0.051  [-0.016, +0.112]  not significant
+
+--- Threshold 0.75 ---
+hybrid - dense           : +0.100  [+0.047, +0.161]  REAL
+hybrid_rerank - hybrid   : -0.086  [-0.147, -0.028]  REAL
+dense_rerank - dense     : +0.013  [-0.048, +0.072]  not significant
+
+=== c) Near-Miss Analysis at Threshold 0.5 ===
+In the knowledge-of-language levels for NLP, what does seman | different doc                                  | overlap=0.000
+What are some of the different interpretations of the ambigu | same doc, partial overlap with the gold span   | overlap=0.279
+What is the simplest language model that assigns probabiliti | same doc, partial overlap with the gold span   | overlap=0.437
+How do the empiricist and rationalist views differ in how kn | same doc, partial overlap with the gold span   | overlap=0.404
+How do context-free grammar rules capture recursion with emb | same doc, no overlap with the gold span        | overlap=0.000
+When is a bottom-up parser finished parsing?                 | same doc, partial overlap with the gold span   | overlap=0.457
+How is similarity between a document vector and a query vect | same doc, partial overlap with the gold span   | overlap=0.087
+How is D(i,j) defined in the minimum edit distance algorithm | same doc, partial overlap with the gold span   | overlap=0.440
+What does the term 'tokens' refer to when counting the words | same doc, partial overlap with the gold span   | overlap=0.323
+What is the formula for conditional probability P(A|B)?      | same doc, partial overlap with the gold span   | overlap=0.469
+What role does the ELIZA program play?                       | same doc, no overlap with the gold span        | overlap=0.000
+What is a disadvantage of using matching instead of ranking  | same doc, no overlap with the gold span        | overlap=0.000
+
+Counts per category:
+  same doc, partial overlap with the gold span: 8
+  same doc, no overlap with the gold span: 3
+  different doc: 1

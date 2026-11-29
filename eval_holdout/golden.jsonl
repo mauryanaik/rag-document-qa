@@ -1,0 +1,52 @@
+{"question": "What are the two pre-training objectives evaluated to demonstrate the importance of BERT's deep bidirectionality?", "doc_id": "bert.pdf", "start": 29647, "end": 30347}
+{"question": "What is the best performing method for BERT on the CoNLL-2003 Named Entity Recognition task?", "doc_id": "bert.pdf", "start": 36685, "end": 37385}
+{"question": "Which three tasks show a significant performance drop when the next sentence prediction task is removed?", "doc_id": "bert.pdf", "start": 30516, "end": 31216}
+{"question": "How many tokens are in the WordPiece vocabulary used by BERT?", "doc_id": "bert.pdf", "start": 12445, "end": 13145}
+{"question": "What does the acronym GLUE stand for?", "doc_id": "bert.pdf", "start": 19883, "end": 20583}
+{"question": "Which architecture does OpenAI GPT use for pre-training?", "doc_id": "bert.pdf", "start": 2744, "end": 3444}
+{"question": "What type of model architecture is BERT based on?", "doc_id": "bert.pdf", "start": 10321, "end": 11021}
+{"question": "Which task is used to compare feature-based and fine-tuning approaches in the context of Named Entity Recognition?", "doc_id": "bert.pdf", "start": 34627, "end": 35327}
+{"question": "What is the name of the task used to jointly pre-train text-pair representations in addition to the masked language model?", "doc_id": "bert.pdf", "start": 4139, "end": 4839}
+{"question": "What percentage of the time is sentence B the actual next sentence in the next sentence prediction task?", "doc_id": "bert.pdf", "start": 15855, "end": 16555}
+{"question": "Which model is cited as an example of the feature-based approach for applying pre-trained language representations?", "doc_id": "bert.pdf", "start": 1971, "end": 2671}
+{"question": "What batch size is used for fine-tuning on GLUE tasks?", "doc_id": "bert.pdf", "start": 21383, "end": 22083}
+{"question": "How many training instances are created in each batch when using in-batch negatives with a batch size of B?", "doc_id": "dpr.pdf", "start": 12800, "end": 13500}
+{"question": "Which two methods are concurrently developed approaches that include additional pretraining tasks and employ an expensive end-to-end training regime?", "doc_id": "dpr.pdf", "start": 32753, "end": 33453}
+{"question": "What is the typical range of improvement in top-20 passage retrieval accuracy for the dense retriever compared to a Lucene-BM25 system?", "doc_id": "dpr.pdf", "start": 301, "end": 1001}
+{"question": "What is the definition of a factoid question in the context of open-domain question answering?", "doc_id": "dpr.pdf", "start": 5569, "end": 6269}
+{"question": "What is the value of the hyper-parameter \u02dcm used in the experiments?", "doc_id": "dpr.pdf", "start": 29971, "end": 30671}
+{"question": "How many passages does the DPR model process for each question?", "doc_id": "dpr.pdf", "start": 33612, "end": 34312}
+{"question": "What is the definition of top-k retrieval accuracy for a retriever?", "doc_id": "dpr.pdf", "start": 7073, "end": 7773}
+{"question": "Which ranking loss function compares a positive passage and a negative one directly with respect to a question?", "doc_id": "dpr.pdf", "start": 25330, "end": 26030}
+{"question": "What does the acronym ELECTRA stand for?", "doc_id": "electra.pdf", "start": 4379, "end": 5079}
+{"question": "How many days was the small model trained on one GPU to outperform GPT?", "doc_id": "electra.pdf", "start": 1106, "end": 1806}
+{"question": "What method corrupts the input by replacing some tokens with [MASK] and trains a model to reconstruct the original tokens?", "doc_id": "electra.pdf", "start": 35, "end": 735}
+{"question": "What was the GLUE score for the model with no weight tying after 500k steps of training?", "doc_id": "electra.pdf", "start": 13744, "end": 14444}
+{"question": "Which model scores better than masked-language-modeling-based methods given the same compute resources on SQuAD?", "doc_id": "electra.pdf", "start": 26045, "end": 26745}
+{"question": "How many fine-tuning runs are used to calculate the median result for each checkpoint?", "doc_id": "electra.pdf", "start": 13008, "end": 13708}
+{"question": "What technique was explored to accommodate the discrete operations of sampling from the generator?", "doc_id": "electra.pdf", "start": 17680, "end": 18380}
+{"question": "What GLUE score does BERT-Large achieve?", "doc_id": "electra.pdf", "start": 22078, "end": 22778}
+{"question": "What happens to the generator after pre-training is complete?", "doc_id": "electra.pdf", "start": 7732, "end": 8432}
+{"question": "What is the purpose of the discriminator in the training process?", "doc_id": "electra.pdf", "start": 8820, "end": 9520}
+{"question": "What is the optimal size ratio for the generator relative to the discriminator?", "doc_id": "electra.pdf", "start": 16147, "end": 16847}
+{"question": "Which library contains the open-sourced code for running RAG experiments?", "doc_id": "rag.pdf", "start": 6622, "end": 7322}
+{"question": "What is the non-parametric memory in RAG models?", "doc_id": "rag.pdf", "start": 717, "end": 1417}
+{"question": "What is the non-parametric memory in RAG models?", "doc_id": "rag.pdf", "start": 3925, "end": 4625}
+{"question": "Which models propose a single, pre-trained encoder-decoder model that leverages bi-directional attention?", "doc_id": "rag.pdf", "start": 31904, "end": 32604}
+{"question": "What is the name of the decoding procedure that runs beam search for each document z?", "doc_id": "rag.pdf", "start": 11644, "end": 12344}
+{"question": "What is the name of the decoding procedure that avoids running additional forward passes once the candidate set Y has been generated?", "doc_id": "rag.pdf", "start": 12346, "end": 13046}
+{"question": "In the RAG-Token model, how many latent documents can be drawn for each target token?", "doc_id": "rag.pdf", "start": 8583, "end": 9283}
+{"question": "Which retrieval method performs best on the FEVER dataset?", "doc_id": "rag.pdf", "start": 27474, "end": 28174}
+{"question": "What is the currency of Scotland?", "doc_id": "rag.pdf", "start": 25149, "end": 25849}
+{"question": "What are the two models proposed to marginalize over latent documents?", "doc_id": "rag.pdf", "start": 7635, "end": 8335}
+{"question": "What similarity measure was used to estimate similarities between sentence embeddings for STS tasks?", "doc_id": "sentence_bert.pdf", "start": 25877, "end": 26577}
+{"question": "How many sentential argument pairs are annotated in the AFS corpus?", "doc_id": "sentence_bert.pdf", "start": 17681, "end": 18381}
+{"question": "What are the two common methods used to derive a fixed-sized vector from BERT for single sentences?", "doc_id": "sentence_bert.pdf", "start": 6575, "end": 7275}
+{"question": "What is the most commonly used approach to derive fixed-size sentence embeddings from BERT?", "doc_id": "sentence_bert.pdf", "start": 2759, "end": 3459}
+{"question": "What is the default pooling strategy for SBERT?", "doc_id": "sentence_bert.pdf", "start": 9591, "end": 10291}
+{"question": "Which component is considered the most important for the SBERT classification objective function?", "doc_id": "sentence_bert.pdf", "start": 28936, "end": 29636}
+{"question": "How many random seeds are used to train systems to counter variances?", "doc_id": "sentence_bert.pdf", "start": 16926, "end": 17626}
+{"question": "How many points does the Spearman correlation drop for SBERT in the cross-topic evaluation?", "doc_id": "sentence_bert.pdf", "start": 19419, "end": 20119}
+{"question": "What is the name of the method that computes a score between m context vectors and pre-computed candidate embeddings using attention?", "doc_id": "sentence_bert.pdf", "start": 8337, "end": 9037}
+{"question": "Which method is the fastest for computing sentence embeddings?", "doc_id": "sentence_bert.pdf", "start": 31701, "end": 32401}
+{"question": "On which dataset does SBERT perform worse than the Universal Sentence Encoder?", "doc_id": "sentence_bert.pdf", "start": 14967, "end": 15667}

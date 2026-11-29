@@ -1,0 +1,33 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+storage/
+data_holdout/
+qdrant_storage/
+data/*.pdf
+.DS_Store
+nohup.out
+
+# Logs and test outputs
+*.out
+*output.txt
+!eval/sensitivity_output.txt
+!eval_holdout/output.txt
+parity_output.txt
+pytest_output.txt
+pytest_qdrant_output.txt
+eval/pytest_output.txt
+
+# Excerpts and prompts (generated locally)
+eval/passages.json
+eval/passages_b.json
+eval/prompt.txt
+eval/prompt_b.txt
+eval_holdout/passages.json
+
+# Beginner scaffolding
+src/run_step1.py
+src/run_step2.py
+src/test_setup.py
+
