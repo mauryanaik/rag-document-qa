@@ -8,9 +8,22 @@ src_dir = Path(__file__).resolve().parent.parent / "src"
 if str(src_dir) not in sys.path:
     sys.path.insert(0, str(src_dir))
 
+import api
 from api import app
 import config
 import store
+
+
+@pytest.fixture(autouse=True)
+def fake_llm(monkeypatch):
+    calls = {"count": 0}
+
+    def _fake_generate(prompt: str) -> str:
+        calls["count"] += 1
+        return "Test answer [1]"
+
+    monkeypatch.setattr(api.llm, "generate", _fake_generate)
+    return calls
 
 
 @pytest.fixture(scope="module")
@@ -270,6 +283,69 @@ def test_qdrant_storage_and_reindex(client):
 
     final_count = store.get_qdrant_client().count(collection_name=config.QDRANT_COLLECTION, exact=True).count
     assert final_count == 0
+
+
+def test_ask_uses_fake_llm(client, fake_llm, tmp_path):
+    sample_file = tmp_path / "sample_fake_llm.txt"
+    sample_file.write_text(
+        "Reciprocal Rank Fusion combines dense vector search and sparse BM25 rankings.",
+        encoding="utf-8",
+    )
+    upload_res = client.post(
+        "/documents",
+        files={"file": (sample_file.name, sample_file.read_bytes(), "text/plain")},
+    )
+    assert upload_res.status_code == 200
+    doc_id = upload_res.json()["id"]
+
+    try:
+        res = client.post(
+            "/ask",
+            json={"question": "How does Reciprocal Rank Fusion work?", "doc_ids": [doc_id]},
+        )
+        assert res.status_code == 200
+        data = res.json()
+        assert data["answer"] == "Test answer [1]"
+        assert isinstance(data["sources"], list)
+        assert len(data["sources"]) > 0
+        assert fake_llm["count"] == 1
+    finally:
+        client.delete(f"/documents/{doc_id}")
+
+
+def test_ask_llm_unavailable_fallback(client, monkeypatch, tmp_path):
+    sample_file = tmp_path / "sample_fallback.txt"
+    sample_file.write_text(
+        "Cross-encoders jointly encode the query and candidate chunk for reranking.",
+        encoding="utf-8",
+    )
+    upload_res = client.post(
+        "/documents",
+        files={"file": (sample_file.name, sample_file.read_bytes(), "text/plain")},
+    )
+    assert upload_res.status_code == 200
+    doc_id = upload_res.json()["id"]
+
+    def _failing_generate(prompt: str) -> str:
+        raise RuntimeError(
+            "The language model is busy or unavailable right now. Please try again in a minute."
+        )
+
+    monkeypatch.setattr(api.llm, "generate", _failing_generate)
+
+    try:
+        res = client.post(
+            "/ask",
+            json={"question": "How do cross-encoders work?", "doc_ids": [doc_id]},
+        )
+        assert res.status_code == 200
+        data = res.json()
+        assert data["answer"] is None
+        assert data["note"] == "All models overloaded, try again shortly"
+        assert isinstance(data["sources"], list)
+        assert len(data["sources"]) > 0
+    finally:
+        client.delete(f"/documents/{doc_id}")
 
 
 def test_no_repeated_reindex_during_uploads(tmp_path, monkeypatch):
