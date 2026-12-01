@@ -4,6 +4,10 @@ A document question-answering system that lets you upload PDFs, text, and markdo
 Ask questions in natural language through a Streamlit chat interface and receive grounded answers with inline citations.
 Rigorously evaluated and benchmarked with a custom retrieval evaluation test harness using bootstrap statistical confidence intervals.
 
+[![CI](https://github.com/mauryanaik/rag-document-qa/actions/workflows/ci.yml/badge.svg)](https://github.com/mauryanaik/rag-document-qa/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
+
 ## Features
 
 - **Multi-Format Ingestion**: Upload and parse `.pdf`, `.txt`, and `.md` files up to 20 MB with automatic deduplication via SHA-256.
@@ -11,6 +15,46 @@ Rigorously evaluated and benchmarked with a custom retrieval evaluation test har
 - **Grounded Answers with Citations**: Answers are strictly generated from retrieved document chunks using Gemini (`gemini-3.1-flash-lite`, with automatic fallback to `gemini-3.5-flash` and `gemini-3.7-flash`), complete with inline citations like `[1]` and source character offsets.
 - **REST API & Web UI**: FastAPI backend with asynchronous file management and query endpoints, paired with an interactive Streamlit frontend with document filtering and live chat history.
 - **Empirical Evaluation Suite**: Comprehensive test harness with 61 gold questions on lecture slides plus a 52-question held-out set on research papers, automated question generation, Hit@k, MRR metrics, and 95% bootstrap confidence intervals.
+
+## Results at a glance
+
+At the 0.50 relevance overlap threshold (5,000 bootstrap resamples, seed 0):
+
+| Corpus | Dense MRR | Hybrid MRR | Paired Difference (hybrid - dense) | 95% Bootstrap CI |
+|---|---|---|---|---|
+| Lecture slides (61 questions) | 0.740 | 0.859 | +0.119 | [+0.057, +0.185] |
+| Held-out papers (52 questions) | 0.438 | 0.607 | +0.169 | [+0.086, +0.253] |
+
+- **Reranker on lecture slides**: At threshold 0.50, cross-encoder reranking changed fixed-chunk MRR from 0.859 to 0.791 on hybrid search (-0.068, 95% CI [-0.132, -0.008]) and from 0.740 to 0.790 on dense search (+0.051, 95% CI [-0.016, +0.112], not significant), with effects varying by threshold.
+- **Reranker on held-out papers**: At threshold 0.50 on the 52 held-out questions, cross-encoder reranking improved hybrid MRR from 0.607 to 0.762 (+0.155, 95% CI [+0.067, +0.250]), showing that reranker benefit depends on document type.
+
+Both test sets are small (61 and 52 questions) and use LLM-written questions that tend to share phrasing with the source passages, which favours keyword matching.
+
+## Quick start
+
+```bash
+git clone https://github.com/mauryanaik/rag-document-qa.git
+cd rag-document-qa
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+# Add your GEMINI_API_KEY to .env
+```
+
+Start the FastAPI backend in one terminal:
+
+```bash
+./.venv/bin/uvicorn src.api:app --host 127.0.0.1 --port 8000
+```
+
+Start the Streamlit frontend in a second terminal:
+
+```bash
+./.venv/bin/streamlit run src/app.py
+```
+
+Open the web app at `http://localhost:8501` and the API docs at `http://127.0.0.1:8000/docs`.
 
 ## Architecture
 

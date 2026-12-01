@@ -12,8 +12,6 @@ from api import app
 import config
 import store
 
-SAMPLE_PDF = Path(__file__).resolve().parent.parent / "data" / "Syllabus topics for NLP.pdf"
-
 
 @pytest.fixture(scope="module")
 def client(tmp_path_factory):
@@ -31,19 +29,24 @@ def test_ask_empty_db(client):
     assert res.json()["detail"] == "Upload a document first."
 
 
-def test_api_workflow(client):
-    assert SAMPLE_PDF.exists(), f"Sample PDF not found at {SAMPLE_PDF}"
-    pdf_bytes = SAMPLE_PDF.read_bytes()
+def test_api_workflow(client, tmp_path):
+    sample_file = tmp_path / "syllabus.txt"
+    sample_file.write_text(
+        "Syllabus topics for NLP include tokenization, syntactic parsing, "
+        "semantic analysis, language models, and transformer architectures.",
+        encoding="utf-8",
+    )
+    sample_bytes = sample_file.read_bytes()
 
-    # 1. upload a document (use one of the small pdfs in data/)
+    # 1. upload a document
     upload_res = client.post(
         "/documents",
-        files={"file": (SAMPLE_PDF.name, pdf_bytes, "application/pdf")},
+        files={"file": (sample_file.name, sample_bytes, "text/plain")},
     )
     assert upload_res.status_code == 200
     doc_data = upload_res.json()
     assert "id" in doc_data
-    assert doc_data["filename"] == SAMPLE_PDF.name
+    assert doc_data["filename"] == sample_file.name
     assert doc_data["n_chunks"] > 0
     assert doc_data["duplicate"] is False
     doc_id = doc_data["id"]
@@ -51,7 +54,7 @@ def test_api_workflow(client):
     # 2. upload the same document again -> duplicate is True
     dup_res = client.post(
         "/documents",
-        files={"file": (SAMPLE_PDF.name, pdf_bytes, "application/pdf")},
+        files={"file": (sample_file.name, sample_bytes, "text/plain")},
     )
     assert dup_res.status_code == 200
     dup_data = dup_res.json()
@@ -76,7 +79,7 @@ def test_api_workflow(client):
     assert len(ask_data["sources"]) > 0
     first_source = ask_data["sources"][0]
     assert first_source["doc_id"] == doc_id
-    assert first_source["filename"] == SAMPLE_PDF.name
+    assert first_source["filename"] == sample_file.name
     assert "number" in first_source
     assert "text" in first_source
 
