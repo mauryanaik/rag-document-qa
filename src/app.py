@@ -34,10 +34,19 @@ except Exception:
     st.stop()
 
 
-def render_sources(sources):
+REFUSAL_TEXT = "I couldn't find this in the uploaded documents."
+
+
+def render_sources(sources, answer=None):
     if not sources:
         return
-    with st.expander("Sources"):
+    is_refusal = answer is not None and answer.strip() == REFUSAL_TEXT
+    if is_refusal:
+        st.caption("No passage in your documents answered this question.")
+        expander_title = "Closest passages retrieved (not used for an answer)"
+    else:
+        expander_title = "Sources"
+    with st.expander(expander_title):
         for s in sources:
             num = s.get("number", "")
             fname = s.get("filename") or s.get("doc_id", "Document")
@@ -185,7 +194,7 @@ for msg in st.session_state.messages:
                 st.error(msg["error"])
             elif msg.get("answer") is not None:
                 st.markdown(msg["answer"])
-                render_sources(msg.get("sources", []))
+                render_sources(msg.get("sources", []), answer=msg["answer"])
             else:
                 note = msg.get("note") or "No answer could be generated."
                 st.warning(
@@ -220,7 +229,7 @@ if prompt:
 
                 if answer is not None:
                     st.markdown(answer)
-                    render_sources(sources)
+                    render_sources(sources, answer=answer)
                 else:
                     note_text = note or "No answer could be generated."
                     st.warning(

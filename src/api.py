@@ -108,10 +108,16 @@ def ask(req: AskRequest):
             "sources": sources,
             "note": None,
         }
-    except RuntimeError:
+    except RuntimeError as e:
+        msg = str(e)
+        note = (
+            msg
+            if msg.startswith("API key rejected")
+            else "All models overloaded, try again shortly"
+        )
         return {
             "answer": None,
             "sources": sources,
-            "note": "All models overloaded, try again shortly",
+            "note": note,
         }
 

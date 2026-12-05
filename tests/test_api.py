@@ -348,6 +348,39 @@ def test_ask_llm_unavailable_fallback(client, monkeypatch, tmp_path):
         client.delete(f"/documents/{doc_id}")
 
 
+def test_ask_api_key_rejected(client, monkeypatch, tmp_path):
+    sample_file = tmp_path / "sample_key_rejected.txt"
+    sample_file.write_text(
+        "Dense retrieval embeds documents into vectors for nearest neighbor search.",
+        encoding="utf-8",
+    )
+    upload_res = client.post(
+        "/documents",
+        files={"file": (sample_file.name, sample_file.read_bytes(), "text/plain")},
+    )
+    assert upload_res.status_code == 200
+    doc_id = upload_res.json()["id"]
+
+    def _rejected_generate(prompt: str) -> str:
+        raise RuntimeError("API key rejected for gemini. Check it in .env.")
+
+    monkeypatch.setattr(api.llm, "generate", _rejected_generate)
+
+    try:
+        res = client.post(
+            "/ask",
+            json={"question": "What is dense retrieval?", "doc_ids": [doc_id]},
+        )
+        assert res.status_code == 200
+        data = res.json()
+        assert data["answer"] is None
+        assert "API key rejected" in (data["note"] or "")
+        assert isinstance(data["sources"], list)
+        assert len(data["sources"]) > 0
+    finally:
+        client.delete(f"/documents/{doc_id}")
+
+
 def test_no_repeated_reindex_during_uploads(tmp_path, monkeypatch):
     import shutil
 
