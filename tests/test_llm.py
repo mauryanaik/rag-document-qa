@@ -3,6 +3,21 @@ import llm
 import config
 
 
+@pytest.fixture(autouse=True)
+def isolate_llm(monkeypatch):
+    def _no_op_load_dotenv(*args, **kwargs):
+        return False
+
+    def _fail_real_client(*args, **kwargs):
+        raise AssertionError("real LLM client created in a test")
+
+    llm._clients.clear()
+    monkeypatch.setattr(llm, "load_dotenv", _no_op_load_dotenv)
+    monkeypatch.setattr(llm, "_clients", {})
+    monkeypatch.setattr(llm.genai, "Client", _fail_real_client)
+    monkeypatch.setattr(llm, "Groq", _fail_real_client)
+
+
 class FakeGeminiResponse:
     def __init__(self, text="gemini answer"):
         self.text = text

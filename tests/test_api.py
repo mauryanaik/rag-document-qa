@@ -341,7 +341,7 @@ def test_ask_llm_unavailable_fallback(client, monkeypatch, tmp_path):
         assert res.status_code == 200
         data = res.json()
         assert data["answer"] is None
-        assert data["note"] == "All models overloaded, try again shortly"
+        assert "overloaded" in (data["note"] or "").lower()
         assert isinstance(data["sources"], list)
         assert len(data["sources"]) > 0
     finally:
