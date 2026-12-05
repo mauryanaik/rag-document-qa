@@ -8,6 +8,10 @@ Rigorously evaluated and benchmarked with a custom retrieval evaluation test har
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
 
+![App screenshot](docs/screenshot.png)
+
+*Upload documents, ask questions, and get answers with citations and source passages.*
+
 ## Features
 
 - **Multi-Format Ingestion**: Upload and parse `.pdf`, `.txt`, and `.md` files up to 20 MB with automatic deduplication via SHA-256.
